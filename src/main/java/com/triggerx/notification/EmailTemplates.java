@@ -23,6 +23,12 @@ public final class EmailTemplates {
         return "Your TriggerX verification code";
     }
 
+    /**
+     * The code is set in Arial/Helvetica bold, which every desktop and phone mail client
+     * has (Android falls back to Roboto bold). Courier New's bold is a thin stroke and made
+     * the digits hard to read. The left padding equals the letter-spacing, which browsers
+     * also add after the last digit, so the code sits centred in its box.
+     */
     public static String otpHtml(String otp, int expiryMinutes) {
         return """
                 <!DOCTYPE html>
@@ -60,8 +66,10 @@ public final class EmailTemplates {
                               <tr>
                                 <td align="center" style="background:#04040A;border:1px solid rgba(79,91,213,0.40);
                                            border-radius:6px;padding:18px 36px;">
-                                  <span style="display:block;font-family:'Courier New',Courier,monospace;
-                                               font-size:36px;font-weight:700;letter-spacing:10px;
+                                  <span style="display:block;font-family:Arial,Helvetica,sans-serif;
+                                               font-size:36px;font-weight:700;line-height:44px;
+                                               mso-line-height-rule:exactly;letter-spacing:8px;
+                                               padding-left:8px;font-variant-numeric:tabular-nums;
                                                color:#7E8FFF;white-space:nowrap;">%s</span>
                                 </td>
                               </tr>
